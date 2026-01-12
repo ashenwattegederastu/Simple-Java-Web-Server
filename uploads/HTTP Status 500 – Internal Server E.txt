@@ -1,0 +1,52 @@
+HTTP Status 500 – Internal Server Error
+Type Exception Report
+
+Message org.apache.jasper.JasperException: java.lang.ClassNotFoundException: org.apache.jsp.viewGuide_jsp
+
+Description The server encountered an unexpected condition that prevented it from fulfilling the request.
+
+Exception
+
+org.apache.jasper.JasperException: org.apache.jasper.JasperException: java.lang.ClassNotFoundException: org.apache.jsp.viewGuide_jsp
+	org.apache.jasper.servlet.JspServletWrapper.handleJspException(JspServletWrapper.java:553)
+	org.apache.jasper.servlet.JspServletWrapper.service(JspServletWrapper.java:402)
+	org.apache.jasper.servlet.JspServlet.serviceJspFile(JspServlet.java:337)
+	org.apache.jasper.servlet.JspServlet.service(JspServlet.java:288)
+	jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+	org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:53)
+	com.repairguide.servlet.ViewGuideServlet.doGet(ViewGuideServlet.java:33)
+	jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622)
+	jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+	org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:53)
+Root Cause
+
+org.apache.jasper.JasperException: java.lang.ClassNotFoundException: org.apache.jsp.viewGuide_jsp
+	org.apache.jasper.servlet.JspServletWrapper.getServlet(JspServletWrapper.java:175)
+	org.apache.jasper.servlet.JspServletWrapper.service(JspServletWrapper.java:390)
+	org.apache.jasper.servlet.JspServlet.serviceJspFile(JspServlet.java:337)
+	org.apache.jasper.servlet.JspServlet.service(JspServlet.java:288)
+	jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+	org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:53)
+	com.repairguide.servlet.ViewGuideServlet.doGet(ViewGuideServlet.java:33)
+	jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622)
+	jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+	org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:53)
+Root Cause
+
+java.lang.ClassNotFoundException: org.apache.jsp.viewGuide_jsp
+	java.base/java.net.URLClassLoader.findClass(URLClassLoader.java:349)
+	org.apache.jasper.servlet.JasperLoader.loadClass(JasperLoader.java:96)
+	org.apache.jasper.servlet.JasperLoader.loadClass(JasperLoader.java:50)
+	org.apache.jasper.servlet.JspServletWrapper.getServlet(JspServletWrapper.java:171)
+	org.apache.jasper.servlet.JspServletWrapper.service(JspServletWrapper.java:390)
+	org.apache.jasper.servlet.JspServlet.serviceJspFile(JspServlet.java:337)
+	org.apache.jasper.servlet.JspServlet.service(JspServlet.java:288)
+	jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+	org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:53)
+	com.repairguide.servlet.ViewGuideServlet.doGet(ViewGuideServlet.java:33)
+	jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622)
+	jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+	org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:53)
+Note The full stack trace of the root cause is available in the server logs.
+
+Apache Tomcat/11.0.8

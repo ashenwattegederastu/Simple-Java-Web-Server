@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple File Server</title>
+    <link rel="stylesheet" href="/tailwind.css">
+    <script>
+        // Check for saved theme
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+</head>
+<body>
+    <button class="theme-toggle" id="theme-toggle" title="Toggle Theme">
+        ◑
+    </button>
+    
+    <div class="container">
+        <div class="card">
+            <h1 class="title">File Drop</h1>
+            <p class="subtitle">Upload files to your simple Java server.</p>
+
+            <form action="/upload" method="post" enctype="multipart/form-data">
+                <div class="form-group">
+                    <input type="file" name="file" required>
+                </div>
+                <button type="submit" class="btn">Upload File</button>
+            </form>
+
+            <div class="file-list">
+                <h2>Uploaded Files</h2>
+                <div id="file-list-container">
+                    <p style="color: var(--text-secondary);">Loading files...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle Theme
+        const toggleBtn = document.getElementById('theme-toggle');
+        toggleBtn.addEventListener('click', () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+        });
+
+        // Fetch file list
+        fetch('/uploads/')
+            .then(response => {
+                if(response.ok) return response.text();
+                throw new Error('Failed to load files');
+            })
+            .then(html => {
+                document.getElementById('file-list-container').innerHTML = html;
+            })
+            .catch(err => {
+                document.getElementById('file-list-container').innerHTML = '<p>Error loading files.</p>';
+                console.error(err);
+            });
+    </script>
+</body>
+</html>
